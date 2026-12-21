@@ -164,18 +164,16 @@ input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink)}
 
 /* ---------- test ---------- */
 .tests{display:grid;gap:14px}
-.test{border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;background:linear-gradient(90deg,#f6f9ff,#fff 40%)}
-.test .cel{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.test .cel .tag{font-size:13px;color:var(--muted);font-weight:600}
-.test .cel .val{font-family:'Mitr';font-size:34px;color:var(--cold);line-height:1}
-.test .cel input{width:120px;text-align:center;font-family:'Mitr';font-size:26px;color:var(--cold);border:2px dashed #b9cff7;border-radius:12px;padding:4px}
-.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.res label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:3px}
-.ans-wrap{position:relative}
-.answer{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 40px 10px 12px;font-family:'Mitr';font-size:18px;background:#fff}
-.ans-wrap .u{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-family:'Mitr';font-size:15px}
-.answer.ok{border-color:#5fd39a;background:#effbf4}
-.answer.bad{border-color:#ff9a9a;background:#fff3f3}
+.test{position:relative;border:2px solid var(--line);border-radius:18px;padding:16px 20px 16px 74px;background:linear-gradient(90deg,#f6f9ff,#fff 45%)}
+.test .tno{position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:'Mitr';font-size:18px;color:#fff;background:linear-gradient(135deg,#ff9f1c,#ff4d4f)}
+.sentence{font-size:18px;line-height:2.6;margin:0}
+.sentence .en{color:var(--muted)}
+.sentence .given{font-family:'Mitr';font-size:20px;color:var(--cold);padding:0 4px}
+.sentence input{display:inline-block;width:120px;vertical-align:baseline;text-align:center;font-family:'Mitr';font-size:18px;color:#1f5fd6;border:0;border-bottom:2.5px dashed #9fb6dc;border-radius:8px 8px 0 0;background:#f4f8ff;padding:2px 6px;margin:0 4px;line-height:1.5}
+.sentence input:focus{outline:none;border-bottom-style:solid;border-bottom-color:var(--cool);background:#fff;box-shadow:0 0 0 3px rgba(22,182,212,.15)}
+.sentence input.cin{color:var(--cold);border-bottom-color:#7aa7f5}
+.sentence input.ok{background:#e9faf1;border-bottom:2.5px solid #2fb36b;color:#137a43}
+.sentence input.bad{background:#fff0f0;border-bottom:2.5px solid #f05252;color:#c92a2a}
 .check-row{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .btn{border:0;border-radius:14px;padding:11px 18px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px}
 .btn.primary{background:linear-gradient(135deg,var(--cold),var(--cool));color:#fff;box-shadow:0 8px 18px rgba(47,124,246,.3)}
@@ -246,7 +244,8 @@ body.exporting .mercury,body.exporting .bubble{animation:none}
   .sym span em{display:none}
   .student{grid-template-columns:1fr 1fr}
   .sub-grid{grid-template-columns:1fr}
-  .test{grid-template-columns:1fr}
+  .test{padding:56px 14px 12px}
+  .sentence input{width:96px}
   .thermo{display:none}
   .stage{height:560px}
 }
@@ -376,7 +375,7 @@ body.exporting .mercury,body.exporting .bubble{animation:none}
 
   <!-- Q4 -->
   <section class="card q pdf-block" id="q4">
-    <div class="q-head"><div class="q-num n4">4</div><h2>ทดสอบการทำงานของโปรแกรม<small>นำค่าองศาเซลเซียสไปทดสอบกับโปรแกรม แล้วบันทึกผลลัพธ์</small></h2></div>
+    <div class="q-head"><div class="q-num n4">4</div><h2>ทดสอบการทำงานของโปรแกรม<small>รันโปรแกรมในข้อ 3 แล้วเติมผลลัพธ์ลงในช่องว่าง (ข้อสุดท้ายให้นักเรียนเลือกอุณหภูมิเอง)</small></h2></div>
     <div class="tests" id="tests"></div>
     <div class="check-row no-export">
       <button class="btn primary edit-only" id="checkBtn">✅ ตรวจคำตอบ</button>
@@ -971,13 +970,14 @@ $('#clearOut').onclick=()=>{ consoleEl.innerHTML=''; state.q3.output=''; saveDra
    ============================================================ */
 function buildTests(){
   const box=$('#tests'); box.innerHTML='';
+  const blank=(i,k,cls='answer')=>`<input class="${cls}" data-i="${i}" data-k="${k}" value="${esc(state.q4.rows[i][k])}" inputmode="decimal" autocomplete="off" aria-label="${{c:'องศาเซลเซียส',f:'องศาฟาเรนไฮต์',r:'องศาโรเมอร์',k:'เคลวิน'}[k]}">`;
   state.q4.rows.forEach((r,i)=>{
     const d=document.createElement('div'); d.className='test';
-    const cel = i<2 ? `<div class="val">${r.c} °C</div>` : `<input class="cin" data-i="${i}" data-k="c" value="${esc(r.c)}" placeholder="?" inputmode="decimal" aria-label="องศาเซลเซียสที่เลือกเอง"><div class="tag">(เลือกค่าเอง) °C</div>`;
-    d.innerHTML=`<div class="cel"><div class="tag">ทดสอบครั้งที่ ${i+1} · ป้อนค่า</div>${cel}</div>
-      <div class="res">
-        ${[['f','ฟาเรนไฮต์','°F'],['r','โรเมอร์','°R'],['k','เคลวิน','K']].map(([k,l,u])=>`<div><label>${l}</label><div class="ans-wrap"><input class="answer" data-i="${i}" data-k="${k}" value="${esc(r[k])}" inputmode="decimal" placeholder="0"><span class="u">${u}</span></div></div>`).join('')}
-      </div>`;
+    const cel = i<2 ? `<span class="given">${esc(r.c)}</span>` : blank(i,'c','cin');
+    d.innerHTML=`<div class="tno">${i+1}</div><p class="sentence">เมื่อนักเรียนกรอกอุณหภูมิเป็น ${cel} องศาเซลเซียส <span class="en">(celsius)</span>
+      จะได้อุณหภูมิ ${blank(i,'f')} องศาฟาเรนไฮต์ <span class="en">(fahrenheit)</span>
+      ${blank(i,'r')} องศาโรเมอร์ <span class="en">(roemer)</span>
+      และ ${blank(i,'k')} เคลวิน <span class="en">(kelvin)</span></p>`;
     box.appendChild(d);
   });
   box.querySelectorAll('input').forEach(inp=>{
