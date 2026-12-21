@@ -137,20 +137,29 @@ input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink)}
 .fc-print{display:none;max-width:100%;margin:0 auto}
 
 /* ---------- code editor ---------- */
-.code-wrap{border-radius:16px;overflow:hidden;background:#1e2235;box-shadow:0 10px 30px rgba(30,34,53,.25)}
-.code-top{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#161a2b;color:#aab3d1;font-size:14px}
+.code-wrap{border-radius:16px;overflow:hidden;background:#fff;border:2px solid #dfe5f1;box-shadow:0 10px 30px rgba(29,39,66,.08)}
+.code-top{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f3f6fc;color:var(--ink);font-size:15px;font-weight:600;border-bottom:1px solid #e3e8f2}
 .dots{display:flex;gap:6px;margin-right:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
 .code-top .sp{flex:1}
-.run{background:linear-gradient(135deg,#28c840,#1fa463);color:#fff;border:0;border-radius:10px;padding:6px 14px;font-weight:700;font-size:14px}
+.run{background:linear-gradient(135deg,#28c840,#1fa463);color:#fff;border:0;border-radius:10px;padding:7px 16px;font-weight:700;font-size:15px;box-shadow:0 4px 12px rgba(31,164,99,.3)}
 .run:disabled{opacity:.6}
-.ghost-btn{background:transparent;border:1px solid #3a4160;color:#cdd3ea;border-radius:10px;padding:6px 10px;font-size:14px}
-.code-body{display:flex;max-height:460px;min-height:280px}
-.gutter{padding:14px 10px;text-align:right;color:#59628a;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.6;user-select:none;overflow:hidden;background:#1a1e30;min-width:46px}
-.code{flex:1;background:transparent;color:#e7ebff;border:0;outline:none;resize:none;padding:14px;font-family:'JetBrains Mono',monospace;font-size:15px;line-height:1.6;white-space:pre;overflow:auto;tab-size:4;min-height:280px}
-.code::placeholder{color:#5b6488}
-.console{background:#0f1220;color:#b9f6ca;font-family:'JetBrains Mono',monospace;font-size:14px;padding:12px 14px;white-space:pre-wrap;min-height:60px;max-height:240px;overflow:auto;border-top:1px solid #2a3050}
-.console .err{color:#ff8a80}
-.console .sys{color:#7f8bb5}
+.ghost-btn{background:#fff;border:1px solid #d5dcea;color:var(--ink);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600}
+.code-body{display:flex;background:#fff}
+.gutter{padding:14px 10px;text-align:right;color:#a3acc4;font-family:'JetBrains Mono',monospace;font-size:16px;line-height:1.65;user-select:none;overflow:hidden;background:#f7f9fd;border-right:1px solid #e8ecf4;min-width:48px}
+.gutter .bad{color:#fff;background:#e03131;border-radius:4px;padding:0 4px;margin-right:-4px}
+.code-area{position:relative;flex:1;min-width:0;height:300px}
+.code,.hl{position:absolute;inset:0;margin:0;padding:14px;border:0;font-family:'JetBrains Mono',monospace;font-size:16px;line-height:1.65;white-space:pre;tab-size:4;letter-spacing:0;font-variant-ligatures:none;overflow:auto}
+.hl{color:#1d2742;pointer-events:none;overflow:hidden;background:#fff}
+.code{background:transparent;color:transparent;caret-color:#1d2742;outline:none;resize:none;z-index:1}
+.code:focus{background:transparent!important;box-shadow:none!important;border:0!important}
+.code-area:focus-within{box-shadow:inset 0 0 0 2px rgba(22,182,212,.35)}
+.code::selection{background:rgba(47,124,246,.22);color:transparent}
+.code::placeholder{color:#9aa3bd}
+.hl .k{color:#7c3aed;font-weight:600}.hl .b{color:#1c64f2;font-weight:600}.hl .s{color:#c2410c}.hl .n{color:#0e9f6e;font-weight:600}.hl .c{color:#8a94ad;font-style:italic}.hl .o{color:#d6336c;font-weight:600}
+.console{background:#f6f8fc;color:#14532d;font-family:'JetBrains Mono',monospace;font-size:15px;padding:12px 14px;white-space:pre-wrap;min-height:60px;max-height:260px;overflow:auto;border-top:2px solid #e3e8f2}
+.console .err{color:#c92a2a}
+.console .sys{color:#7c86a3}
+.console .tip{display:block;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff4e6;border:1px solid #ffd8a8;color:#7a3e00;font-family:'Sarabun',sans-serif;font-size:16px;white-space:normal}
 .code-print{display:none;margin:0;background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 
 /* ---------- test ---------- */
@@ -359,7 +368,7 @@ body.exporting .mercury,body.exporting .bubble{animation:none}
       <div class="code-top"><div class="dots no-export"><i></i><i></i><i></i></div>🐍 temperature.py<span class="sp"></span>
         <button class="ghost-btn edit-only no-export" id="clearOut">ล้างผลลัพธ์</button>
         <button class="run no-export" id="runBtn">▶ รันโค้ด</button></div>
-      <div class="code-body"><div class="gutter" id="gutter">1</div><textarea class="code" id="code" data-bind="q3.code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="# พิมพ์โค้ด Python ที่นี่&#10;c = float(input('กรอกอุณหภูมิ (องศาเซลเซียส): '))"></textarea></div>
+      <div class="code-body"><div class="gutter" id="gutter">1</div><div class="code-area" id="codeArea"><pre class="hl" id="hl" aria-hidden="true"></pre><textarea class="code" id="code" data-bind="q3.code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="# พิมพ์โค้ด Python ที่นี่&#10;c = float(input('กรอกอุณหภูมิ (องศาเซลเซียส): '))"></textarea></div></div>
       <pre class="code-print" id="codePrint"></pre>
       <div class="console" id="console"></div>
     </div>
@@ -878,8 +887,23 @@ function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x
    PYTHON EDITOR
    ============================================================ */
 const codeEl=$('#code'), gutter=$('#gutter'), consoleEl=$('#console');
-function updateGutter(){ const n=(codeEl.value.match(/\n/g)||[]).length+1; gutter.innerHTML=Array.from({length:n},(_,i)=>i+1).join('<br>'); gutter.scrollTop=codeEl.scrollTop; }
-codeEl.addEventListener('scroll',()=>gutter.scrollTop=codeEl.scrollTop);
+const hlEl=$('#hl'), codeArea=$('#codeArea');
+let badLine=0;
+const PY_RE=/(#.*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)|\b(\d+(?:\.\d+)?)\b|\b(if|elif|else|for|while|def|return|in|and|or|not|import|from|as|True|False|None|break|continue|pass|try|except)\b|\b(print|input|float|int|round|str|range|len|abs|format|max|min)\b|([+\-*/%=<>!]+)/g;
+function highlight(src){
+  let out='',last=0; const cls=['c','s','n','k','b','o'];
+  src.replace(PY_RE,(m,...g)=>{ const idx=g[6]; out+=esc(src.slice(last,idx)); const t=g.slice(0,6).findIndex(x=>x!==undefined); out+=`<span class="${cls[t]}">${esc(m)}</span>`; last=idx+m.length; return m; });
+  return out+esc(src.slice(last));
+}
+function updateGutter(){
+  const v=codeEl.value, n=(v.match(/\n/g)||[]).length+1;
+  gutter.innerHTML=Array.from({length:n},(_,i)=>i+1===badLine?`<span class="bad">${i+1}</span>`:i+1).join('<br>');
+  hlEl.innerHTML=highlight(v)+'\n ';
+  codeArea.style.height=Math.min(560,Math.max(300,n*26.4+40))+'px';
+  syncScroll();
+}
+function syncScroll(){ gutter.scrollTop=hlEl.scrollTop=codeEl.scrollTop; hlEl.scrollLeft=codeEl.scrollLeft; }
+codeEl.addEventListener('scroll',syncScroll);
 codeEl.addEventListener('keydown',ev=>{
   if(READONLY) return;
   const s=codeEl.selectionStart,e=codeEl.selectionEnd,v=codeEl.value;
@@ -910,15 +934,33 @@ builtins.input = _ws_input
   });
   return pyLoading;
 }
+const PY_TIPS={
+  SyntaxError:'ไวยากรณ์ไม่ถูกต้อง ตรวจเครื่องหมาย % , ( ) และเครื่องหมายคำพูด " " ในบรรทัดที่แจ้ง',
+  IndentationError:'การย่อหน้าไม่ถูกต้อง ตรวจช่องว่างหน้าบรรทัด',
+  NameError:'มีชื่อตัวแปรหรือคำสั่งที่ยังไม่ได้สร้าง หรือสะกดผิด',
+  ValueError:'ค่าที่ป้อนแปลงเป็นตัวเลขไม่ได้ ลองป้อนเป็นตัวเลข เช่น 50',
+  TypeError:'ชนิดข้อมูลไม่ตรงกัน เช่น นำข้อความไปคำนวณกับตัวเลข (ลืม float()?)',
+  ZeroDivisionError:'มีการหารด้วยศูนย์'
+};
+function showPyError(msg){
+  const ls=msg.trimEnd().split('\n');
+  let start=-1; ls.forEach((l,i)=>{ if(/File "<exec>"/.test(l)) start=i; });
+  const shown=(start>=0?ls.slice(start):ls.slice(-3)).join('\n');
+  const m=shown.match(/File "<exec>", line (\d+)/); badLine=m?Number(m[1]):0;
+  const last=ls[ls.length-1]||''; const type=(last.match(/^(\w+Error)/)||[])[1];
+  out(shown.replace(/File "<exec>", line (\d+)/,'บรรทัดที่ $1')+'\n','err');
+  if(type && PY_TIPS[type]){ const t=document.createElement('span'); t.className='tip'; t.textContent='💡 '+(badLine?`บรรทัดที่ ${badLine}: `:'')+PY_TIPS[type]; consoleEl.appendChild(t); }
+  updateGutter();
+}
 $('#runBtn').onclick=async()=>{
-  const btn=$('#runBtn'); btn.disabled=true; consoleEl.innerHTML='';
+  const btn=$('#runBtn'); btn.disabled=true; consoleEl.innerHTML=''; badLine=0; updateGutter();
   try{
     if(!pyodide){ out('⏳ กำลังเตรียม Python (ครั้งแรกอาจใช้เวลา 5-15 วินาที)...\n','sys'); await loadPy(); consoleEl.innerHTML=''; }
     pyodide.setStdout({batched:t=>out(t+'\n')}); pyodide.setStderr({batched:t=>out(t+'\n','err')});
     out('>>> เริ่มรันโปรแกรม\n','sys');
     await pyodide.runPythonAsync(codeEl.value);
     out('>>> จบการทำงาน\n','sys');
-  }catch(e){ out(String(e.message||e).split('\n').filter(l=>!/^\s*File "\/lib/.test(l)).join('\n')+'\n','err'); }
+  }catch(e){ showPyError(String(e.message||e)); }
   btn.disabled=false;
   if(!READONLY){ state.q3.output=consoleEl.innerText; saveDraft(); }
 };
