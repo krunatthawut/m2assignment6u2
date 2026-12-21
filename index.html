@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฟ้มสะสมผลงานนักเรียน</title>
+<meta name="description" content="ส่งและชมผลงานของนักเรียน">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8a3 3 0 0 1 3-3h7l3 4h10a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z' fill='%23FFC83D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap" rel="stylesheet">
+
+<script>
+/* ========== ตั้งค่าตรงนี้ ========== */
+const CONFIG = {
+  // วาง URL เว็บแอปจาก Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมาย ' '
+  API_URL: '',
+  // ชื่อโรงเรียนหรือรายวิชา (เว้นว่างได้)
+  SCHOOL: '',
+  // ห้องที่สอน (ปีหน้าเปลี่ยนห้องแก้ตรงนี้ที่เดียว)
+  CLASSROOM: 'ม.4/6'
+};
+/* =================================== */
+</script>
+
+<style>
+:root {
+  --blue: #21409a;
+  --blue-deep: #1a337c;
+  --ink: #17213d;
+  --muted: #55607c;
+  --line: #8791aa;
+  --hair: #dde2ec;
+  --paper: #ffffff;
+  --sun: #ffc83d;
+  --error: #b3261e;
+  --display: "Anuphan", "Noto Sans Thai", sans-serif;
+  --body: "IBM Plex Sans Thai Looped", "Noto Sans Thai Looped", "Noto Sans Thai", sans-serif;
+  --gutter: clamp(16px, 4vw, 48px);
+  --ease: cubic-bezier(.2, .8, .3, 1);
+}
+/* สีแฟ้มตามเลขที่: --c หน้าแฟ้ม, --d หลังแฟ้ม, --t สีอ่อนบนกระดาษ */
+[data-color="0"] { --c: #ffc83d; --d: #e5a50f; --t: #fff4d4; }
+[data-color="1"] { --c: #6fd0c0; --d: #3fae9c; --t: #def5f1; }
+[data-color="2"] { --c: #ff9d85; --d: #e8745a; --t: #ffe9e3; }
+[data-color="3"] { --c: #94b6ff; --d: #6690ec; --t: #e6eeff; }
+[data-color="4"] { --c: #b5d865; --d: #8fb83a; --t: #f0f8dc; }
+[data-color="5"] { --c: #f5a3c7; --d: #dc77a4; --t: #fde9f2; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 400 1rem/1.65 var(--body); background: var(--paper); }
+h1, h2, p, ul { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+svg { display: block; flex: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- ส่วนหัว ---------- */
+.top { background: var(--blue); color: #fff; padding-block: clamp(28px, 5vw, 56px); }
+.top :focus-visible { outline-color: var(--sun); }
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--gutter); }
+.intro { display: flex; flex-wrap: wrap; gap: 24px; align-items: end; justify-content: space-between; }
+.school { font: 600 1rem/1.5 var(--display); color: #d5dffb; }
+h1 { font: 700 clamp(2.1rem, 6vw, 3.75rem)/1.25 var(--display); text-wrap: balance; }
+h1 span { display: inline-block; }
+.intro p.lead { margin-top: 4px; color: #d5dffb; max-width: 46ch; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 8px 22px; border: 0; border-radius: 10px;
+  font: 600 1.0625rem/1.4 var(--display); white-space: nowrap;
+  transition: background-color .15s, transform .15s;
+}
+.btn:active { transform: scale(.98); }
+.btn-sun { background: var(--sun); color: var(--ink); }
+.btn-sun:hover { background: #ffd772; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-blue:hover { background: var(--blue-deep); }
+.btn-line { background: #fff; color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.btn-line:hover { background: #eef2fd; }
+.btn:disabled { opacity: .65; cursor: progress; }
+
+/* ---------- แถบค้นหา ---------- */
+main { padding-block: 24px 72px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+.count { font: 600 1.0625rem/1.5 var(--display); }
+.search { position: relative; flex: 0 1 320px; }
+.search svg { position: absolute; left: 14px; top: 14px; color: var(--muted); pointer-events: none; }
+.search input { padding-left: 42px; }
+input, select {
+  width: 100%; min-height: 48px; padding: 8px 14px; border: 1.5px solid var(--line);
+  border-radius: 10px; background: #fff; font-size: 1rem;
+}
+input::placeholder { color: #69738d; opacity: 1; }
+input:focus, select:focus { outline: 3px solid #b9c8f5; outline-offset: 0; border-color: var(--blue); }
+.demo { margin-bottom: 20px; padding: 12px 16px; border-radius: 10px; background: #fff4d4; }
+
+/* ---------- การ์ดแฟ้ม ---------- */
+.grid {
+  list-style: none; padding: 0; margin-top: 24px;
+  display: grid; gap: 32px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.folder {
+  position: relative; display: flex; flex-direction: column; height: 100%; min-height: 318px;
+  color: inherit; text-decoration: none; perspective: 900px; border-radius: 14px;
+}
+.back { position: absolute; inset: 32px 0 0; background: var(--d); border-radius: 0 14px 14px 14px; }
+.label {
+  position: relative; align-self: flex-start; min-width: 96px; height: 33px; padding: 4px 18px 0;
+  background: var(--d); border-radius: 12px 12px 0 0; font: 700 1rem/1.6 var(--display); text-align: center;
+}
+.sheet {
+  position: relative; margin: 14px 14px 0; height: 168px; border-radius: 6px 6px 0 0; overflow: hidden;
+  background: #fff; box-shadow: 0 1px 4px rgb(23 33 61 / .22); transition: transform .3s var(--ease);
+}
+.cover { height: 100%; padding: 16px; background: var(--t); display: flex; flex-direction: column; gap: 6px; }
+.cover b { font: 700 1.375rem/1.35 var(--display); }
+.cover span { font-size: .875rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; background: #fff; }
+.front {
+  position: relative; flex: 1; margin-top: -32px; padding: 14px 18px 14px; display: flex; flex-direction: column;
+  background: var(--c); border-radius: 10px 10px 14px 14px; box-shadow: 0 -2px 6px rgb(23 33 61 / .14);
+  transform-origin: bottom; transition: transform .3s var(--ease);
+}
+.name { font: 700 1.1875rem/1.45 var(--display); overflow-wrap: anywhere; }
+.meta { font-size: .9375rem; margin-bottom: 10px; }
+.open {
+  margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 8px; border-top: 1.5px solid rgb(23 33 61 / .22); font-size: .9375rem;
+}
+.open strong { display: inline-flex; align-items: center; gap: 6px; font: 600 1rem/1.5 var(--display); }
+@media (hover: hover) {
+  .folder:hover .sheet { transform: translateY(-12px); }
+  .folder:hover .front { transform: rotateX(-9deg); }
+}
+.folder:focus-visible .sheet { transform: translateY(-12px); }
+.folder:active .sheet { transform: translateY(-6px); }
+.is-new .sheet { animation: file-in .7s var(--ease); }
+@keyframes file-in { from { transform: translateY(-90px); opacity: 0; } }
+
+.ghost { min-height: 318px; border-radius: 14px; background: #e8ecf4; animation: pulse 1.3s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .5; } }
+.state { padding: 56px 16px; text-align: center; }
+.state h2 { font: 700 1.5rem/1.4 var(--display); }
+.state p { margin: 4px auto 20px; color: var(--muted); max-width: 44ch; }
+.more { display: flex; justify-content: center; margin-top: 36px; }
+
+/* ---------- ฟอร์มส่งงาน ---------- */
+dialog {
+  width: min(540px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0;
+  border-radius: 16px; color: var(--ink); background: #fff; overflow: auto; overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(16 25 56 / .6); }
+dialog[open] { animation: rise .25s var(--ease); }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+.dhead { display: flex; align-items: center; justify-content: space-between; padding: 18px 14px 0 24px; }
+.dhead h2 { font: 700 1.5rem/1.4 var(--display); }
+.x { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; }
+.x:hover { background: #eef1f7; }
+form { padding: 8px 24px 24px; display: grid; gap: 16px; }
+.field label { display: block; margin-bottom: 4px; font: 600 1rem/1.5 var(--display); }
+.hint { font-size: .875rem; line-height: 1.6; color: var(--muted); margin-top: 4px; }
+.err { font-size: .875rem; line-height: 1.6; color: var(--error); margin-top: 4px; }
+.err:empty { display: none; }
+[aria-invalid="true"] { border-color: var(--error); }
+.formerr { padding: 10px 14px; border-radius: 10px; background: #fdecea; color: var(--error); }
+.formerr:empty { display: none; }
+form .btn { width: 100%; }
+
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 5;
+  width: max-content; max-width: calc(100% - 32px); padding: 12px 20px; border-radius: 10px;
+  background: var(--ink); color: #fff; opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.on { opacity: 1; transform: none; }
+
+@media (max-width: 560px) {
+  .intro .btn { width: 100%; }
+  .search { flex: 1 1 100%; }
+  dialog { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 94dvh; border-radius: 16px 16px 0 0; }
+  .dhead { padding-left: 18px; }
+  form { padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .folder .sheet, .folder .front { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p class="school" id="school" hidden></p>
+        <h1><span>แฟ้มสะสมผลงาน</span> <span data-class></span></h1>
+        <p class="lead">กดที่แฟ้มเพื่อเปิดดูผลงาน หรือส่งลิงก์งานของตัวเองเก็บไว้ที่นี่</p>
+      </div>
+      <button class="btn btn-sun" type="button" data-open-form>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        ส่งผลงาน
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="demo" id="demo" hidden>กำลังแสดงข้อมูลตัวอย่าง งานที่ส่งตอนนี้จะยังไม่ถูกบันทึก ใส่ <b>API_URL</b> ใน index.html เพื่อเชื่อมกับ Google Sheets</p>
+  <div class="bar">
+    <p class="count" id="count" role="status"></p>
+    <div class="search">
+      <label class="sr" for="q">ค้นหาชื่อนักเรียน</label>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+      <input id="q" type="search" placeholder="ค้นหาชื่อนักเรียน" autocomplete="off">
+    </div>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <div class="state" id="state" hidden>
+    <h2 id="stateTitle"></h2>
+    <p id="stateText"></p>
+    <button class="btn btn-blue" type="button" id="stateBtn"></button>
+  </div>
+  <div class="more"><button class="btn btn-line" type="button" id="more" hidden>แสดงเพิ่ม</button></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dhead">
+    <h2 id="dlgTitle">ส่งผลงาน <span data-class></span></h2>
+    <button class="x" type="button" id="closeDlg" aria-label="ปิด">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 12 12M17 5 5 17"/></svg>
+    </button>
+  </div>
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="studentId">เลขประจำตัวนักเรียน</label>
+      <input id="studentId" name="studentId" inputmode="numeric" autocomplete="off" maxlength="13" aria-describedby="studentId-h studentId-e">
+      <p class="hint" id="studentId-h">ครูเห็นเท่านั้น ไม่แสดงบนการ์ด</p>
+      <p class="err" id="studentId-e"></p>
+    </div>
+    <div class="field">
+      <label for="name">ชื่อ-สกุล</label>
+      <input id="name" name="name" autocomplete="off" maxlength="100" aria-describedby="name-e">
+      <p class="err" id="name-e"></p>
+    </div>
+    <div class="field">
+      <label for="number">เลขที่</label>
+      <input id="number" name="number" inputmode="numeric" autocomplete="off" maxlength="2" aria-describedby="number-e">
+      <p class="err" id="number-e"></p>
+    </div>
+    <div class="field">
+      <label for="link">ลิงก์งาน</label>
+      <input id="link" name="link" type="url" inputmode="url" autocomplete="off" maxlength="2000" placeholder="https://" aria-describedby="link-h link-e">
+      <p class="hint" id="link-h">ถ้าเป็น Google Drive หรือ Canva ให้ตั้งแชร์เป็น “ทุกคนที่มีลิงก์” ก่อน</p>
+      <p class="err" id="link-e"></p>
+    </div>
+    <p class="formerr" id="formErr" role="alert"></p>
+    <button class="btn btn-blue" id="send" type="submit">ส่งผลงาน</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const API = CONFIG.API_URL.trim();
+  const DEMO = !API;
+  const PAGE = 60;
+  const FIELDS = ['studentId', 'name', 'number', 'link'];
+  let items = [], query = '', limit = PAGE, fresh = null, sending = false;
+
+  if (CONFIG.SCHOOL) { $('school').textContent = CONFIG.SCHOOL; $('school').hidden = false; }
+  document.querySelectorAll('[data-class]').forEach(n => { n.textContent = CONFIG.CLASSROOM; });
+  document.title = 'แฟ้มสะสมผลงาน ' + CONFIG.CLASSROOM;
+  $('demo').hidden = !DEMO;
+
+  const SAMPLE = [
+    ['นักเรียน ตัวอย่างหนึ่ง', 5, 'https://www.canva.com/', 2],
+    ['นักเรียน ตัวอย่างสอง', 12, 'https://docs.google.com/presentation/', 1],
+    ['นักเรียน ตัวอย่างสาม', 8, 'https://www.youtube.com/', 1],
+    ['นักเรียน ตัวอย่างสี่', 21, 'https://github.com/', 3],
+    ['นักเรียน ตัวอย่างห้า', 3, 'https://docs.google.com/document/', 1],
+    ['นักเรียน ตัวอย่างหก', 17, 'https://sites.google.com/', 1]
+  ].map(([name, number, link, piece], i) =>
+    ({ name, classroom: CONFIG.CLASSROOM, number: String(number), link, piece, date: new Date(Date.now() - i * 864e5).toISOString() }));
+
+  /* ---------- ตัวช่วย ---------- */
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const arabic = s => s.replace(/[๐-๙]/g, c => '๐๑๒๓๔๕๖๗๘๙'.indexOf(c));
+  const tidy = s => s.replace(/\s+/g, ' ').trim();
+  const webUrl = s => {
+    try { const u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u : null; }
+    catch { return null; }
+  };
+  // เลขที่เดียวกันได้สีเดียวกันเสมอ
+  const colorOf = n => (Number(n) || 0) % 6;
+  const thaiDate = iso => {
+    const d = new Date(iso);
+    return iso && !isNaN(d) ? d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) : '';
+  };
+
+  const kindOf = u => {
+    const h = u.hostname.replace(/^www\./, ''), p = u.pathname;
+    const is = d => h === d || h.endsWith('.' + d);
+    if (is('docs.google.com')) {
+      if (p.startsWith('/presentation')) return 'Google Slides';
+      if (p.startsWith('/spreadsheets')) return 'Google Sheets';
+      if (p.startsWith('/forms')) return 'Google Forms';
+      return 'Google Docs';
+    }
+    const known = [['drive.google.com', 'Google Drive'], ['sites.google.com', 'Google Sites'], ['canva.com', 'Canva'],
+      ['canva.site', 'Canva'], ['youtube.com', 'YouTube'], ['youtu.be', 'YouTube'], ['github.com', 'GitHub'],
+      ['github.io', 'เว็บไซต์'], ['scratch.mit.edu', 'Scratch'], ['padlet.com', 'Padlet'], ['figma.com', 'Figma'],
+      ['tiktok.com', 'TikTok'], ['facebook.com', 'Facebook']].find(k => is(k[0]));
+    if (known) return known[1];
+    if (/\.(png|jpe?g|gif|webp)$/i.test(p)) return 'รูปภาพ';
+    if (/\.pdf$/i.test(p)) return 'PDF';
+    return 'เว็บไซต์';
+  };
+  // ภาพตัวอย่างจริงของงาน เท่าที่แต่ละเว็บเปิดให้ดึงได้
+  const thumbOf = u => {
+    const h = u.hostname.replace(/^www\.|^m\./, '');
+    let m;
+    if (h === 'youtu.be' || h === 'youtube.com') {
+      const id = h === 'youtu.be' ? u.pathname.slice(1) : u.searchParams.get('v') || (/^\/(?:shorts|embed|live)\/([^/]+)/.exec(u.pathname) || [])[1];
+      return /^[\w-]{11}$/.test(id || '') ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+    }
+    if (h === 'drive.google.com' || h === 'docs.google.com') {
+      m = /\/d\/([\w-]{20,})/.exec(u.pathname);
+      const id = m ? m[1] : u.searchParams.get('id');
+      return /^[\w-]{20,}$/.test(id || '') ? `https://drive.google.com/thumbnail?id=${id}&sz=w640` : '';
+    }
+    return u.protocol === 'https:' && /\.(png|jpe?g|gif|webp)$/i.test(u.pathname) ? u.href : '';
+  };
+
+  /* ---------- แสดงผล ---------- */
+  function card(it) {
+    const u = webUrl(it.link);
+    if (!u) return null;
+    const kind = kindOf(u);
+    const li = el('li', it === fresh ? 'is-new' : '');
+    const a = el('a', 'folder');
+    a.href = u.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.dataset.color = colorOf(it.number);
+    a.setAttribute('aria-label', `เปิดผลงานชิ้นที่ ${it.piece} ของ ${it.name} ชั้น ${it.classroom} เลขที่ ${it.number} (${kind} เปิดแท็บใหม่)`);
+
+    const sheet = el('span', 'sheet'), cover = el('span', 'cover');
+    cover.append(el('b', '', kind), el('span', '', u.hostname.replace(/^www\./, '')));
+    sheet.append(cover);
+    const src = thumbOf(u);
+    if (src) {
+      const img = new Image();
+      img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+      img.onerror = () => img.remove();
+      img.src = src;
+      sheet.append(img);
+    }
+    const front = el('span', 'front'), open = el('span', 'open'), go = el('strong', '', 'เปิดผลงาน');
+    go.insertAdjacentHTML('beforeend', '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>');
+    open.append(go, el('span', '', thaiDate(it.date)));
+    front.append(el('span', 'name', it.name), el('span', 'meta', `${it.classroom}, ชิ้นที่ ${it.piece}`), open);
+    a.append(el('span', 'back'), el('span', 'label', `เลขที่ ${it.number}`), sheet, front);
+    li.append(a);
+    return li;
+  }
+
+  function showState(title, text, label, action) {
+    $('stateTitle').textContent = title; $('stateText').textContent = text;
+    $('stateBtn').textContent = label; $('stateBtn').onclick = action;
+    $('state').hidden = false;
+  }
+
+  function render() {
+    const found = items.filter(i => !query || i.name.toLowerCase().includes(query));
+    $('state').hidden = true;
+    $('grid').replaceChildren(...found.slice(0, limit).map(card).filter(Boolean));
+    $('count').textContent = `${found.length} ผลงาน`;
+    $('more').hidden = found.length <= limit;
+    if (!items.length) showState('ยังไม่มีผลงานในแฟ้ม', 'ส่งผลงานชิ้นแรก แล้วการ์ดจะขึ้นตรงนี้ทันที', 'ส่งผลงาน', openForm);
+    else if (!found.length) showState('ไม่พบผลงานที่ค้นหา', 'ลองพิมพ์แค่ชื่อหรือนามสกุล หรือดูงานทั้งหมด', 'ดูทั้งหมด', () => {
+      query = $('q').value = ''; render();
+    });
+  }
+
+  /* ---------- ติดต่อ Apps Script ---------- */
+  async function call(options) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
+    try {
+      const res = await fetch(API, { ...options, signal: ctl.signal });
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  async function load() {
+    $('state').hidden = true; $('more').hidden = true;
+    $('count').textContent = 'กำลังโหลดผลงาน';
+    $('grid').replaceChildren(...Array.from({ length: 8 }, () => {
+      const g = el('li', 'ghost'); g.setAttribute('aria-hidden', 'true'); return g;
+    }));
+    try {
+      const data = DEMO ? { ok: true, items: SAMPLE } : await call();
+      if (!data.ok) throw new Error(data.message);
+      items = data.items;
+      render();
+    } catch (err) {
+      console.error(err);
+      $('grid').replaceChildren(); $('count').textContent = '';
+      showState('โหลดผลงานไม่ได้', 'ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่ ถ้ายังไม่ได้ให้แจ้งครูผู้ดูแล', 'ลองใหม่', load);
+    }
+  }
+
+  /* ---------- ฟอร์ม ---------- */
+  function openForm() { if (!$('dlg').open) { $('dlg').showModal(); $('studentId').focus(); } }
+
+  function setErr(f, msg) {
+    $(f + '-e').textContent = msg || '';
+    if (msg) $(f).setAttribute('aria-invalid', 'true'); else $(f).removeAttribute('aria-invalid');
+  }
+
+  const RULES = {
+    studentId: v => /^\d{3,13}$/.test(v) ? '' : 'เลขประจำตัวต้องเป็นตัวเลข 3–13 หลัก',
+    name: v => /^\p{L}[\p{L}\p{M}.'-]*( [\p{L}\p{M}.'-]+)+$/u.test(v) ? '' : 'กรอกทั้งชื่อและนามสกุล เว้นวรรคระหว่างกัน',
+    number: v => /^[1-9]\d?$/.test(v) ? '' : 'ใส่เลข 1–99',
+    link: v => webUrl(v) && !/\s/.test(v) ? '' : 'ลิงก์ไม่ถูกต้อง ให้คัดลอกลิงก์เต็มมาวาง'
+  };
+  function value(f) {
+    let v = tidy($(f).value);
+    if (['studentId', 'number'].includes(f)) v = arabic(v);
+    if (f === 'link' && v && !/^[a-z][a-z\d+.-]*:/i.test(v)) v = 'https://' + v;
+    return v;
+  }
+
+  FIELDS.forEach(f => {
+    $(f).addEventListener('blur', () => { if ($(f).value) { $(f).value = value(f); setErr(f, RULES[f](value(f))); } });
+    $(f).addEventListener('input', () => { if ($(f).hasAttribute('aria-invalid')) setErr(f, RULES[f](value(f))); });
+  });
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    $('formErr').textContent = '';
+    const v = {};
+    let bad = null;
+    FIELDS.forEach(f => {
+      v[f] = value(f);
+      const msg = RULES[f](v[f]);
+      setErr(f, msg);
+      if (msg && !bad) bad = f;
+    });
+    if (bad) return $(bad).focus();
+
+    const body = {
+      studentId: v.studentId, name: v.name, classroom: CONFIG.CLASSROOM,
+      number: v.number, link: v.link
+    };
+    sending = true;
+    $('send').disabled = true; $('send').textContent = 'กำลังส่ง…';
+    try {
+      // ส่งเป็น text/plain เพราะ Apps Script ไม่รองรับ CORS preflight
+      const data = DEMO
+        ? { ok: true, item: { name: body.name, classroom: body.classroom, number: body.number, link: body.link, piece: 1, date: new Date().toISOString() } }
+        : await call({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+      if (!data.ok) {
+        if (FIELDS.includes(data.field)) { setErr(data.field, data.message); $(data.field).focus(); }
+        else $('formErr').textContent = data.message;
+        return;
+      }
+      fresh = data.item;
+      items = [fresh, ...items];
+      query = $('q').value = ''; limit = PAGE;
+      $('form').reset();
+      $('dlg').close();
+      render();
+      fresh = null;
+      $('grid').scrollIntoView({ block: 'center' });
+      toast(DEMO ? 'เพิ่มการ์ดตัวอย่างแล้ว (ยังไม่ได้บันทึก)' : 'ส่งผลงานเรียบร้อยแล้ว');
+    } catch (err) {
+      console.error(err);
+      $('formErr').textContent = 'ส่งไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วกดส่งอีกครั้ง ข้อมูลที่กรอกยังอยู่ครบ';
+    } finally {
+      sending = false;
+      $('send').disabled = false; $('send').textContent = 'ส่งผลงาน';
+    }
+  });
+
+  let toastTimer;
+  function toast(msg) {
+    $('toast').textContent = msg; $('toast').classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('toast').classList.remove('on'), 4500);
+  }
+
+  /* ---------- เหตุการณ์ ---------- */
+  document.querySelector('[data-open-form]').addEventListener('click', openForm);
+  $('closeDlg').addEventListener('click', () => $('dlg').close());
+  $('dlg').addEventListener('close', () => { if (location.hash === '#submit') history.replaceState(null, '', location.pathname + location.search); });
+  $('q').addEventListener('input', () => { query = tidy($('q').value).toLowerCase(); limit = PAGE; render(); });
+  $('more').addEventListener('click', () => { limit += PAGE; render(); });
+  // ลิงก์ที่ลงท้ายด้วย #submit จะเปิดฟอร์มส่งงานทันที
+  const checkHash = () => { if (location.hash === '#submit') openForm(); };
+  addEventListener('hashchange', checkHash);
+  load(); checkHash();
+})();
+</script>
+</body>
+</html>
