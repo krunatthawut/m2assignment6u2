@@ -14,7 +14,7 @@
 /* ===================== ตั้งค่า (ครูแก้ตรงนี้) ===================== */
 const CONFIG = {
   // วาง URL ของ Web App ที่ได้จากการ Deploy Google Apps Script (ลงท้ายด้วย /exec)
-  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxG7HqaDljdFQ9sA7lD4GcvetJ0LzGKTkWEeV-jImsbpLhThG83rQ7CWPDH00SNxGwv/exec',
+  SCRIPT_URL: 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
   WORKSHEET_ID: 'ws6-unit2-plan5'
 };
 </script>
@@ -129,6 +129,32 @@ input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink)}
 .edge.sel .edge-line{stroke:#16b6d4;stroke-width:3}
 .resize{cursor:nwse-resize;touch-action:none}
 .fc-editor{position:absolute;z-index:5;border:2px solid var(--cool);border-radius:10px;padding:4px 6px;text-align:center;resize:none;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(22,182,212,.25);line-height:1.35;font-family:'Sarabun'}
+.fc-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#1d2742;padding:6px 8px;border-radius:14px;min-height:54px;color:#c9d2ec;font-size:14px}
+.fc-actions .what{font-weight:700;color:#fff;margin-right:auto;padding-left:4px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-actions .hint{padding-left:6px}
+.fc-actions button{border:0;background:#2e3a5c;color:#fff;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700;min-height:42px}
+.fc-actions button.go{background:linear-gradient(135deg,#16b6d4,#2f7cf6)}
+.fc-actions button.del{background:#7a2d3c}
+.fc-actions[hidden]{display:none}
+.fc-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#16b6d4,#2f7cf6);color:#fff;font-weight:700;border-radius:12px;padding:8px 12px;font-size:15px;animation:pulse 1.4s ease-in-out infinite}
+.fc-banner[hidden]{display:none}
+.fc-banner button{margin-left:auto;border:0;background:#fff;color:#1d2742;border-radius:9px;padding:5px 12px;font-weight:700}
+@keyframes pulse{50%{opacity:.85}}
+.linking .node:not(.sel) .node-shape{stroke-dasharray:6 4;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.lifting .node.sel{opacity:.9}
+.lifting .node.sel .node-shape{filter:drop-shadow(0 10px 14px rgba(29,39,66,.35))}
+body.touch .node{touch-action:pan-x pan-y}
+body.touch .edge-hit{stroke-width:30}
+body.fc-lock{overflow:hidden}
+.fc.fc-full{position:fixed;inset:0;z-index:150;background:#f3f6fb;padding:8px;margin:0;display:flex;flex-direction:column;gap:8px}
+.fc.fc-full .palette{display:flex;flex-direction:row;gap:8px;overflow-x:auto;max-height:none;flex:0 0 auto;padding:6px}
+.fc.fc-full .palette h4{display:none}
+.fc.fc-full .sym{flex:0 0 116px;margin:0;flex-direction:column;text-align:center;gap:2px;padding:4px}
+.fc.fc-full .sym span em{display:none}
+.fc.fc-full .board{flex:1;min-height:0}
+.fc.fc-full .stage{flex:1;height:auto;min-height:0}
+.fc.fc-full .fc-tip{display:none}
 .fc-tip{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
 .fc-tip b{color:var(--ink)}
 .fc-empty{position:absolute;left:50%;top:120px;transform:translateX(-50%);text-align:center;color:var(--muted);pointer-events:none;font-size:16px}
@@ -220,6 +246,36 @@ body.readonly .edit-only{display:none!important}
 body.readonly .fc{grid-template-columns:1fr}
 .missions .chips{min-width:0}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:400}
+/* ---------- teacher grading ---------- */
+.tbar-btn{background:#fff;color:#5b3fd6;border:0;border-radius:10px;padding:6px 14px;font-weight:700;font-size:15px}
+.grade-panel{margin-top:18px;border:2px solid #d9cffd;background:linear-gradient(180deg,#faf8ff,#fff 140px)}
+.gp-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.gp-ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#7a5af8 calc(var(--p)*1%),#ece8fb 0);flex:0 0 auto}
+.gp-ring div{width:80px;height:80px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-family:'Mitr';line-height:1.05}
+.gp-ring b{font-size:28px;color:#5b3fd6;font-weight:500}.gp-ring small{color:var(--muted);font-size:13px}
+.gp-title h2{margin:0;font-size:22px}.gp-title p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.gp-badge{display:inline-block;background:#efe9ff;color:#5b3fd6;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.gp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gp-q{border:1px solid #e6e1f7;border-radius:16px;padding:12px 14px;background:#fff}
+.gp-q h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px}
+.gp-q h3 .sp{flex:1}
+.gp-score{display:flex;align-items:center;gap:4px;font-family:'Mitr';font-size:16px}
+.gp-score input{width:64px;text-align:center;font-family:'Mitr';font-size:17px;border:2px solid #d9cffd;border-radius:10px;padding:3px}
+.gp-auto{font-size:12px;color:var(--muted);font-family:'Sarabun'}
+.gp-checks{list-style:none;margin:0;padding:0}
+.gp-checks li{display:grid;grid-template-columns:22px 1fr;gap:4px;padding:4px 0;border-top:1px dashed #eee;font-size:15px;line-height:1.4}
+.gp-checks li:first-child{border-top:0}
+.gp-checks small{display:block;color:var(--muted);font-size:13px}
+.gp-run{margin-top:8px;font-size:14px}
+.gp-run pre{white-space:pre-wrap;background:#f6f8fc;border-radius:10px;padding:8px 10px;margin:6px 0 0;font-family:'JetBrains Mono',monospace;font-size:13px;max-height:200px;overflow:auto}
+.gp-foot{margin-top:12px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.gp-foot textarea{width:100%;min-height:60px;border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.gp-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.violet{background:linear-gradient(135deg,#7a5af8,#a07cff);color:#fff;box-shadow:0 8px 18px rgba(122,90,248,.3)}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.pw{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:18px;margin:6px 0}
+@media (max-width:700px){.gp-grid,.gp-foot{grid-template-columns:1fr}}
+
 
 /* ---------- export mode ---------- */
 body.exporting .no-export{display:none!important}
@@ -251,6 +307,15 @@ body.exporting .mercury,body.exporting .bubble{animation:none}
 }
 @media (max-width:600px){
   body{font-size:16px}
+  .toolbar .tl{display:none}
+  .fc-actions{gap:5px;padding:6px}
+  .fc-actions .what{display:none}
+  .fc-actions button{padding:8px 10px;font-size:14px;flex:0 0 auto}
+  .fc-actions button.go{flex:1 1 auto}
+  .fc.fc-full .sym{flex:0 0 88px;padding:3px}
+  .fc.fc-full .sym svg{height:26px}
+  .fc.fc-full .sym span{font-size:11px}
+  .tb{padding:7px 11px;font-size:16px}
   .io-grid,.res,.hint .formulas{grid-template-columns:1fr}
   .student{grid-template-columns:1fr 1fr}
   .student .field:first-child{grid-column:1/-1}
@@ -260,7 +325,7 @@ body.exporting .mercury,body.exporting .bubble{animation:none}
 </style>
 </head>
 <body>
-<div class="teacher-bar no-export"><div class="wrap">👩‍🏫 <span id="tbText">โหมดดูงานนักเรียน (อ่านอย่างเดียว)</span><span style="flex:1"></span><a href="#" id="newWork">เปิดใบงานเปล่า</a></div></div>
+<div class="teacher-bar no-export"><div class="wrap">👩‍🏫 <span id="tbText">โหมดดูงานนักเรียน (อ่านอย่างเดียว)</span><span style="flex:1"></span><button class="tbar-btn" id="btnGrade">🔒 ตรวจงาน (ครู)</button><a href="#" id="newWork">เปิดใบงานเปล่า</a></div></div>
 
 <div id="sheet">
 <div class="pdf-block" id="blockHead">
@@ -303,6 +368,7 @@ body.exporting .mercury,body.exporting .bubble{animation:none}
 </div>
 </div>
 
+<div class="wrap"><section class="card grade-panel pdf-block" id="gradePanel" hidden></section></div>
 <div class="wrap">
   <nav class="missions no-export">
     <div class="chips">
@@ -330,25 +396,24 @@ body.exporting .mercury,body.exporting .bubble{animation:none}
       <aside class="palette edit-only no-export" id="palette"><h4>สัญลักษณ์ผังงาน</h4></aside>
       <div class="board">
         <div class="toolbar edit-only">
-          <button class="tb" id="tbUndo" title="ย้อนกลับ (Ctrl+Z)">↶ ย้อน</button>
-          <button class="tb" id="tbRedo" title="ทำซ้ำ (Ctrl+Y)">↷ ทำซ้ำ</button>
+          <button class="tb" id="tbUndo" title="ย้อนกลับ (Ctrl+Z)">↶<span class="tl"> ย้อน</span></button>
+          <button class="tb" id="tbRedo" title="ทำซ้ำ (Ctrl+Y)">↷<span class="tl"> ทำซ้ำ</span></button>
           <span class="tb-sep"></span>
-          <button class="tb" id="tbEdit" title="พิมพ์ข้อความในสัญลักษณ์ที่เลือก">✏️ พิมพ์ข้อความ</button>
-          <button class="tb" id="tbDup" title="ทำสำเนา">⧉ สำเนา</button>
-          <button class="tb danger" id="tbDel" title="ลบ (Delete)">🗑 ลบ</button>
+          <button class="tb on" id="tbAuto" title="เมื่อเพิ่มสัญลักษณ์ใหม่ จะต่อลูกศรจากสัญลักษณ์ที่เลือกไว้อัตโนมัติ">🔗<span class="tl"> ต่อลูกศรอัตโนมัติ</span></button>
           <span class="tb-sep"></span>
-          <button class="tb on" id="tbAuto" title="เมื่อเพิ่มสัญลักษณ์ใหม่ จะต่อเส้นจากสัญลักษณ์ที่เลือกไว้อัตโนมัติ">🔗 ต่อเส้นอัตโนมัติ</button>
-          <span class="tb-sep"></span>
-          <button class="tb" id="tbZoomOut">－</button><span class="zoomv" id="zoomV">100%</span><button class="tb" id="tbZoomIn">＋</button>
-          <button class="tb" id="tbGrow" title="เพิ่มพื้นที่ด้านล่าง">⬇ เพิ่มพื้นที่</button>
-          <button class="tb danger" id="tbClear">ล้างทั้งหมด</button>
+          <button class="tb" id="tbZoomOut" title="ย่อ">－</button><span class="zoomv" id="zoomV">100%</span><button class="tb" id="tbZoomIn" title="ขยาย">＋</button>
+          <button class="tb" id="tbGrow" title="เพิ่มพื้นที่ด้านล่าง">⬇<span class="tl"> เพิ่มพื้นที่</span></button>
+          <button class="tb" id="tbFull" title="ขยายพื้นที่ทำงานเต็มจอ">⛶<span class="tl"> เต็มจอ</span></button>
+          <button class="tb danger" id="tbClear" title="ล้างทั้งหมด">🧹<span class="tl"> ล้างทั้งหมด</span></button>
         </div>
+        <div class="fc-actions edit-only" id="fcActions"></div>
+        <div class="fc-banner" id="fcBanner" hidden>👆 แตะสัญลักษณ์ปลายทางที่ต้องการให้ลูกศรชี้ไป <button type="button" id="fcBannerX">ยกเลิก</button></div>
         <div class="stage" id="stage">
           <svg id="fcsvg" xmlns="http://www.w3.org/2000/svg"></svg>
           <div class="fc-empty edit-only" id="fcEmpty"><div>🧩</div>คลิกสัญลักษณ์ผังงาน (หรือลากมาวาง)<br>เพื่อเริ่มสร้างผังงาน</div>
         </div>
         <img class="fc-print" id="fcPrint" alt="ผังงาน">
-        <div class="fc-tip edit-only"><span><b>ดับเบิลคลิก</b> = พิมพ์ข้อความ</span><span><b>ลากจุดวงกลม</b> = สร้างเส้นเชื่อม</span><span><b>ดับเบิลคลิกเส้น</b> = ใส่ป้าย จริง/เท็จ</span><span><b>มุมขวาล่าง</b> = ปรับขนาด</span></div>
+        <div class="fc-tip edit-only" id="fcTip"><span><b>ดับเบิลคลิก</b> = พิมพ์ข้อความ</span><span><b>ลากจุดวงกลม</b> = สร้างเส้นเชื่อม</span><span><b>ดับเบิลคลิกเส้น</b> = ใส่ป้าย จริง/เท็จ</span><span><b>มุมขวาล่าง</b> = ปรับขนาด</span></div>
       </div>
     </div>
     <details class="hint no-export"><summary>💡 สูตรช่วยจำ (กดเพื่อเปิด)</summary>
@@ -377,10 +442,6 @@ body.exporting .mercury,body.exporting .bubble{animation:none}
   <section class="card q pdf-block" id="q4">
     <div class="q-head"><div class="q-num n4">4</div><h2>ทดสอบการทำงานของโปรแกรม<small>รันโปรแกรมในข้อ 3 แล้วเติมผลลัพธ์ลงในช่องว่าง (ข้อสุดท้ายให้นักเรียนเลือกอุณหภูมิเอง)</small></h2></div>
     <div class="tests" id="tests"></div>
-    <div class="check-row no-export">
-      <button class="btn primary edit-only" id="checkBtn">✅ ตรวจคำตอบ</button>
-      <span class="score" id="scoreText"></span>
-    </div>
   </section>
 </div>
 </div><!-- /sheet -->
@@ -544,7 +605,7 @@ const FC_W = 900;
 const TOUCH = window.matchMedia && matchMedia('(pointer:coarse)').matches;
 const svg = $('#fcsvg'), stage = $('#stage');
 let zoom = 1, sel = null, drag = null, conn = null, editing = null, autoConnect = true;
-let hist = [], future = [], lastTap = {id:null,t:0};
+let hist = [], future = [], lastTap = {id:null,t:0}, linkFrom = null, pending = null;
 const fc = () => state.q2;
 const nodeById = id => fc().nodes.find(n=>n.id===id);
 const snap = v => Math.round(v/10)*10;
@@ -618,11 +679,11 @@ function render(){
       s+=`<text x="${b[0]+b[2]/2}" y="${b[1]+b[3]/2+5}" text-anchor="middle" font-size="13" font-family="${FONT_STACK}" fill="#9aa3bd" font-style="italic">${TOUCH?'แตะ 2 ครั้งเพื่อพิมพ์':'ดับเบิลคลิกเพื่อพิมพ์'}</text>`;
     }
     if(!READONLY){
-      ['top','right','bottom','left'].forEach(side=>{
+      if(!TOUCH) ['top','right','bottom','left'].forEach(side=>{
         const p=portPos(n,side);
         s+=`<g class="port" data-port="${side}" data-pn="${n.id}"><circle cx="${p.x-n.x}" cy="${p.y-n.y}" r="14" fill="transparent"/><circle cx="${p.x-n.x}" cy="${p.y-n.y}" r="6" fill="#fff" stroke="#16b6d4" stroke-width="2.5"/></g>`;
       });
-      if(isSel) s+=`<rect class="resize" data-resize="${n.id}" x="${n.w-7}" y="${n.h-7}" width="14" height="14" rx="3" fill="#16b6d4" stroke="#fff" stroke-width="2"/>`;
+      if(isSel){ const rs=TOUCH?24:14; s+=`<rect class="resize" data-resize="${n.id}" x="${n.w-rs/2}" y="${n.h-rs/2}" width="${rs}" height="${rs}" rx="4" fill="#16b6d4" stroke="#fff" stroke-width="2"/>`; }
     }
     s+='</g>';
   });
@@ -632,8 +693,10 @@ function render(){
   }
   svg.innerHTML=s;
   svg.classList.toggle('connecting',!!conn);
+  svg.classList.toggle('linking',!!linkFrom);
+  svg.classList.toggle('lifting',!!(drag&&drag.touch));
   $('#fcEmpty').style.display = fc().nodes.length? 'none':'block';
-  updateTb();
+  updateTb(); placeActions();
 }
 
 function updateTb(){
@@ -641,7 +704,6 @@ function updateTb(){
   $('#tbUndo').disabled = hist.length<=1;
   $('#tbRedo').disabled = !future.length;
   const hasNode = sel&&sel.kind==='node';
-  $('#tbEdit').disabled = !sel; $('#tbDel').disabled = !sel; $('#tbDup').disabled = !hasNode;
   $('#zoomV').textContent = Math.round(zoom*100)+'%';
 }
 function ensureSize(){
@@ -740,11 +802,58 @@ function closeEditor(){
 function pt(ev){ const r=svg.getBoundingClientRect(); return {x:(ev.clientX-r.left)/zoom,y:(ev.clientY-r.top)/zoom}; }
 function nodeAt(p,exclude){ for(let i=fc().nodes.length-1;i>=0;i--){ const n=fc().nodes[i]; if(n.id!==exclude && p.x>=n.x-8&&p.x<=n.x+n.w+8&&p.y>=n.y-8&&p.y<=n.y+n.h+8) return n; } return null; }
 function nearestSide(n,p){ let best='top',d=1e9; ['top','right','bottom','left'].forEach(s=>{ const q=portPos(n,s); const dd=Math.hypot(q.x-p.x,q.y-p.y); if(dd<d){d=dd;best=s;} }); return best; }
+/* เลือกด้านของลูกศรให้อัตโนมัติจากตำแหน่งของสองสัญลักษณ์ */
+function autoSides(A,B){
+  const ax=A.x+A.w/2, bx=B.x+B.w/2, overlapX = Math.abs(ax-bx) < (A.w+B.w)/2 - 10;
+  if(B.y >= A.y+A.h-4) return overlapX ? ['bottom','top'] : [bx>ax?'right':'left','top'];
+  if(B.y+B.h <= A.y+4) return overlapX ? ['right','right'] : [bx>ax?'right':'left','bottom'];
+  return bx>ax ? ['right','left'] : ['left','right'];
+}
+function startLink(id){ linkFrom=id; $('#fcBanner').hidden=false; render(); }
+function stopLink(){ linkFrom=null; $('#fcBanner').hidden=true; render(); }
+function finishLink(targetId){
+  const A=nodeById(linkFrom), B=nodeById(targetId); linkFrom=null; $('#fcBanner').hidden=true;
+  if(!A||!B||A===B){ render(); return; }
+  if(fc().edges.some(e=>e.from===A.id&&e.to===B.id)){ toast('มีลูกศรนี้อยู่แล้ว'); render(); return; }
+  const [fs,ts]=autoSides(A,B); sel={kind:'node',id:B.id}; addEdge(A.id,fs,B.id,ts);
+  toast('➜ เพิ่มลูกศรแล้ว');
+}
+function placeActions(){
+  const bar=$('#fcActions'); if(!bar||READONLY) return;
+  bar.hidden=!!linkFrom;
+  const key=sel?sel.kind+sel.id:'none';
+  if(!sel){ if(bar.dataset.key!==key){ bar.innerHTML=`<span class="hint">${TOUCH?'แตะ':'คลิก'}สัญลักษณ์หรือลูกศรในผังงานเพื่อเลือก แล้วใช้ปุ่มตรงนี้</span>`; bar.dataset.key=key; } return; }
+  if(sel.kind==='node'){
+    const n=nodeById(sel.id); if(!n) return;
+    const label=(n.text||'').split('\n')[0]||SHAPES[n.type].name;
+    bar.innerHTML=`<span class="what">● ${esc(label)}</span><button class="go" data-a="link">➜ ลากลูกศรไป…</button><button data-a="edit">✏️ พิมพ์</button><button data-a="dup" title="ทำสำเนา">⧉</button><button class="del" data-a="del" title="ลบ">🗑</button>`;
+  } else {
+    bar.innerHTML=`<span class="what">➜ ลูกศร</span><button data-a="label">✏️ ป้าย จริง/เท็จ</button><button data-a="flip">⇅ กลับทิศ</button><button class="del" data-a="del">🗑</button>`;
+  }
+  bar.dataset.key=key;
+}
+$('#fcActions').addEventListener('click',ev=>{
+  const b=ev.target.closest('button'); if(!b||!sel) return;
+  const a=b.dataset.a;
+  if(a==='link') startLink(sel.id);
+  else if(a==='edit'||a==='label') openEditor(sel.id,sel.kind==='edge');
+  else if(a==='dup') duplicateSel();
+  else if(a==='del') deleteSel();
+  else if(a==='flip'){ const e=fc().edges.find(e=>e.id===sel.id); if(e){ [e.from,e.to]=[e.to,e.from]; [e.fs,e.ts]=[e.ts,e.fs]; render(); commit(); } }
+});
+$('#fcBannerX').onclick=stopLink;
+function cancelPending(){ if(pending){ clearTimeout(pending.timer); pending=null; } }
 
 svg.addEventListener('pointerdown',ev=>{
   if(READONLY) return;
   if(editing) closeEditor();
   const t=ev.target, p=pt(ev);
+  // โหมดลากลูกศร: แตะปลายทาง
+  if(linkFrom){
+    const ne=t.closest('[data-nid]');
+    if(ne && ne.dataset.nid!==linkFrom) finishLink(ne.dataset.nid); else stopLink();
+    ev.preventDefault(); return;
+  }
   const port=t.closest('[data-port]');
   if(port){ conn={from:port.dataset.pn,fs:port.dataset.port,x:p.x,y:p.y}; svg.setPointerCapture(ev.pointerId); ev.preventDefault(); render(); return; }
   const rz=t.closest('[data-resize]');
@@ -752,11 +861,23 @@ svg.addEventListener('pointerdown',ev=>{
   const ne=t.closest('[data-nid]');
   if(ne){
     const id=ne.dataset.nid, n=nodeById(id), now=Date.now();
-    if(lastTap.id===id && now-lastTap.t<380){ lastTap={id:null,t:0}; sel={kind:'node',id}; render(); openEditor(id); ev.preventDefault(); return; }
+    if(lastTap.id===id && now-lastTap.t<380){ cancelPending(); lastTap={id:null,t:0}; sel={kind:'node',id}; render(); openEditor(id); ev.preventDefault(); return; }
     lastTap={id,t:now};
-    sel={kind:'node',id}; drag={mode:'move',id,dx:p.x-n.x,dy:p.y-n.y,moved:false};
-    // bring to front
-    fc().nodes=fc().nodes.filter(m=>m!==n).concat(n);
+    sel={kind:'node',id};
+    fc().nodes=fc().nodes.filter(m=>m!==n).concat(n); // bring to front
+    if(ev.pointerType==='touch'){
+      // มือถือ: แตะ = เลือก, กดค้าง = ย้าย (หน้าจอยังเลื่อนได้ตามปกติ)
+      cancelPending();
+      const pid=ev.pointerId, dx=p.x-n.x, dy=p.y-n.y;
+      pending={x:ev.clientX,y:ev.clientY,timer:setTimeout(()=>{
+        pending=null; drag={mode:'move',id,dx,dy,moved:false,touch:true};
+        try{ svg.setPointerCapture(pid); }catch(e){}
+        if(navigator.vibrate) navigator.vibrate(15);
+        render();
+      },380)};
+      render(); return;
+    }
+    drag={mode:'move',id,dx:p.x-n.x,dy:p.y-n.y,moved:false};
     svg.setPointerCapture(ev.pointerId); ev.preventDefault(); render(); return;
   }
   const ee=t.closest('[data-eid]');
@@ -768,6 +889,7 @@ svg.addEventListener('pointerdown',ev=>{
   if(sel){ sel=null; render(); }
 });
 svg.addEventListener('pointermove',ev=>{
+  if(pending){ if(Math.hypot(ev.clientX-pending.x,ev.clientY-pending.y)>8) cancelPending(); return; }
   if(conn){ const p=pt(ev); conn.x=p.x; conn.y=p.y; render(); return; }
   if(!drag) return;
   const p=pt(ev), n=nodeById(drag.id); if(!n) return;
@@ -781,26 +903,37 @@ svg.addEventListener('pointermove',ev=>{
     if(w!==n.w||h!==n.h){ n.w=w; n.h=h; fitHeight(n); drag.moved=true; ensureSize(); render(); }
   }
 });
+// กันหน้าจอเลื่อนระหว่างกดค้างเพื่อย้ายสัญลักษณ์บนมือถือ
+svg.addEventListener('touchmove',ev=>{ if(drag&&drag.touch) ev.preventDefault(); },{passive:false});
 function endPointer(ev){
+  cancelPending();
   if(conn){
     const p=pt(ev), target=nodeAt(p,conn.from);
     const c=conn; conn=null;
     if(target) addEdge(c.from,c.fs,target.id,nearestSide(target,p)); else render();
     return;
   }
-  if(drag){ const m=drag.moved; drag=null; if(m) commit(); }
+  if(drag){ const m=drag.moved; drag=null; if(m) commit(); render(); }
 }
 svg.addEventListener('pointerup',endPointer);
-svg.addEventListener('pointercancel',()=>{ conn=null; drag=null; render(); });
+svg.addEventListener('pointercancel',()=>{ cancelPending(); conn=null; if(drag){ const m=drag.moved; drag=null; if(m) commit(); } render(); });
 
 document.addEventListener('keydown',ev=>{
   if(READONLY||editing) return;
+  if(ev.key==='Escape'){ if(linkFrom){ stopLink(); return; } if($('.fc').classList.contains('fc-full')){ toggleFull(false); return; } }
   const tag=(ev.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea') return;
   if((ev.key==='Delete'||ev.key==='Backspace')&&sel){ ev.preventDefault(); deleteSel(); }
   else if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ ev.preventDefault(); ev.shiftKey?redo():undo(); }
   else if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='y'){ ev.preventDefault(); redo(); }
   else if(ev.key==='Enter'&&sel){ ev.preventDefault(); openEditor(sel.id, sel.kind==='edge'); }
 });
+function toggleFull(on){
+  const fcEl=$('#q2 .fc'); if(on===undefined) on=!fcEl.classList.contains('fc-full');
+  if(editing) closeEditor();
+  fcEl.classList.toggle('fc-full',on); document.body.classList.toggle('fc-lock',on);
+  $('#tbFull').innerHTML = on ? '✕<span class="tl"> ออกจากเต็มจอ</span>' : '⛶<span class="tl"> เต็มจอ</span>';
+  render();
+}
 
 /* --- palette --- */
 function iconSVG(type){
@@ -839,9 +972,8 @@ function buildPalette(){
 /* --- toolbar --- */
 function setZoom(z){ zoom=Math.max(.4,Math.min(1.6,Math.round(z*10)/10)); if(editing) closeEditor(); render(); }
 function initToolbar(){
-  $('#tbUndo').onclick=undo; $('#tbRedo').onclick=redo; $('#tbDel').onclick=deleteSel; $('#tbDup').onclick=duplicateSel;
-  $('#tbEdit').onclick=()=>sel&&openEditor(sel.id,sel.kind==='edge');
-  $('#tbAuto').onclick=()=>{ autoConnect=!autoConnect; $('#tbAuto').classList.toggle('on',autoConnect); toast(autoConnect?'เปิดต่อเส้นอัตโนมัติ':'ปิดต่อเส้นอัตโนมัติ'); };
+  $('#tbUndo').onclick=undo; $('#tbRedo').onclick=redo; $('#tbFull').onclick=()=>toggleFull();
+  $('#tbAuto').onclick=()=>{ autoConnect=!autoConnect; $('#tbAuto').classList.toggle('on',autoConnect); toast(autoConnect?'เปิดต่อลูกศรอัตโนมัติ':'ปิดต่อลูกศรอัตโนมัติ'); };
   $('#tbZoomIn').onclick=()=>setZoom(zoom+.1); $('#tbZoomOut').onclick=()=>setZoom(zoom-.1);
   $('#tbGrow').onclick=()=>{ fc().H+=300; render(); commit(); stage.scrollTo({top:stage.scrollHeight,behavior:'smooth'}); };
   $('#tbClear').onclick=()=>confirmBox('ล้างผังงานทั้งหมด?','สัญลักษณ์และเส้นเชื่อมทั้งหมดจะถูกลบ (กด “ย้อน” เพื่อกู้คืนได้)','ล้างทั้งหมด',()=>{ fc().nodes=[];fc().edges=[];fc().H=1000;sel=null;render();commit(); });
@@ -922,6 +1054,12 @@ function loadPy(){
     s.onload=async()=>{ try{ pyodide=await loadPyodide(); await pyodide.runPythonAsync(`
 import builtins, js
 def _ws_input(prompt=''):
+    try:
+        auto = js.wsAutoVal
+    except Exception:
+        auto = None
+    if auto is not None:
+        return str(auto)
     v = js.prompt(str(prompt))
     v = '' if v is None else str(v)
     print(str(prompt) + v)
@@ -985,34 +1123,10 @@ function buildTests(){
     inp.oninput=()=>{ state.q4.rows[inp.dataset.i][inp.dataset.k]=inp.value; inp.classList.remove('ok','bad'); saveDraft(); };
   });
 }
-function num(v){ if(v==null) return NaN; const s=String(v).replace(/,/g,'').trim(); return s===''?NaN:Number(s); }
-function gradeQ4(){
-  let ok=0,total=0; const marks=[];
-  state.q4.rows.forEach((r,i)=>{
-    const c=num(r.c);
-    const exp={f:c*9/5+32,r:c*4/5};
-    ['f','r','k'].forEach(k=>{
-      total++; const v=num(r[k]); let good=false;
-      if(!isNaN(c)&&!isNaN(v)){
-        if(k==='k') good=Math.abs(v-(c+273.15))<0.051||Math.abs(v-(c+273))<0.051;
-        else good=Math.abs(v-exp[k])<0.051;
-      }
-      if(good) ok++; marks.push({i,k,good,empty:String(r[k]).trim()===''});
-    });
-  });
-  return {ok,total,marks};
+function applyQ4Marks(marks){
+  $$('#tests input.answer').forEach(el=>el.classList.remove('ok','bad'));
+  (marks||[]).forEach(m=>{ const el=$(`.answer[data-i="${m.i}"][data-k="${m.k}"]`); if(el) el.classList.add(m.good?'ok':'bad'); });
 }
-function showGrade(){
-  const g=gradeQ4();
-  g.marks.forEach(m=>{ const el=$(`.answer[data-i="${m.i}"][data-k="${m.k}"]`); if(el){ el.classList.toggle('ok',m.good); el.classList.toggle('bad',!m.good&&!m.empty); } });
-  return g;
-}
-$('#checkBtn').onclick=()=>{
-  const g=showGrade();
-  $('#scoreText').textContent=`ถูก ${g.ok} / ${g.total} ช่อง`;
-  if(g.ok===g.total){ toast('🎉 สุดยอด! ถูกทุกช่อง'); confetti(); }
-  else toast(g.ok? 'ช่องสีแดงยังไม่ถูก ลองตรวจโปรแกรมอีกครั้งนะ':'ลองรันโปรแกรมในข้อ 3 แล้วนำผลมาบันทึก');
-};
 
 /* ============================================================
    PROGRESS
@@ -1057,7 +1171,6 @@ async function prepareExport(){
   else { img.removeAttribute('src'); img.alt='(ยังไม่ได้สร้างผังงาน)'; }
   const code=state.q3.code||'';
   $('#codePrint').textContent = code ? code.split('\n').map((l,i)=>String(i+1).padStart(2,' ')+'  '+l).join('\n') : '(ยังไม่ได้เขียนโค้ด)';
-  showGrade();
   document.body.classList.add('exporting');
   window.scrollTo(0,0);
   await new Promise(r=>setTimeout(r,120));
@@ -1157,13 +1270,12 @@ async function doSubmit(){
   loading(true,'กำลังส่งงาน...');
   let sub=store.get(SUB_KEY);
   if(!sub||!sub.id) sub={id:uid(8),editKey:uid(16)};
-  const g=gradeQ4();
   const payload=()=>({
     action:'submit', worksheet:CONFIG.WORKSHEET_ID, id:sub.id, editKey:sub.editKey,
     viewUrl:viewUrl(sub.id),
     summary:{ name:state.student.name.trim(), no:state.student.no.trim(), cls:state.student.cls.trim(),
       input:state.q1.input, output:state.q1.output, symbols:fc().nodes.length, flowText:flowText(),
-      code:state.q3.code, q4:state.q4.rows.map((r,i)=>`${i+1}) ${r.c}°C → ${r.f}°F, ${r.r}°R, ${r.k}K`).join('\n'), q4score:`${g.ok}/${g.total}` },
+      code:state.q3.code, q4:state.q4.rows.map((r,i)=>`${i+1}) ${r.c}°C → ${r.f}°F, ${r.r}°R, ${r.k}K`).join('\n') },
     data:{...state, date:state.date}
   });
   try{
@@ -1188,6 +1300,118 @@ function showLink(url,count){
 $('#btnLink').onclick=startSubmit;
 
 /* ============================================================
+   TEACHER GRADING (ครูเท่านั้น – ใช้รหัสครูที่ตั้งใน Code.gs)
+   ============================================================ */
+const TPW_KEY=CONFIG.WORKSHEET_ID+'-tpw';
+let GRADE=null, SAVED=null, TPW=null;
+function teacherPw(){ try{ return sessionStorage.getItem(TPW_KEY)||localStorage.getItem(TPW_KEY); }catch(e){ return null; } }
+function rememberPw(pw,persist){ try{ sessionStorage.setItem(TPW_KEY,pw); if(persist) localStorage.setItem(TPW_KEY,pw); }catch(e){} }
+function forgetPw(){ try{ sessionStorage.removeItem(TPW_KEY); localStorage.removeItem(TPW_KEY); }catch(e){} }
+function viewId(){ return new URLSearchParams(location.search).get('id'); }
+async function apiQuery(params){
+  const url=CONFIG.SCRIPT_URL+'?'+new URLSearchParams(params).toString();
+  try{ const r=await fetch(url); return await r.json(); } catch(e){ return await jsonp(url); }
+}
+function askPw(msg){
+  openModal(`<h3>🔒 โหมดตรวจงาน (ครูเท่านั้น)</h3><p style="margin:0">ใส่รหัสครูที่ตั้งไว้ในไฟล์ Code.gs</p>
+    <input type="password" class="pw" id="pwInp" autocomplete="current-password" placeholder="รหัสครู">
+    <label style="font-size:15px"><input type="checkbox" id="pwRem" checked> จำรหัสในเครื่องนี้</label>
+    <p id="pwErr" style="color:#c92a2a;margin:6px 0 0">${msg||''}</p>
+    <div class="modal-actions"><button class="btn light" id="mCancel">ยกเลิก</button><button class="btn violet" id="mOk">ตรวจงาน</button></div>`);
+  const go=()=>{ const pw=$('#pwInp').value.trim(); if(!pw) return; const rem=$('#pwRem').checked; closeModal(); loadGrade(pw,rem); };
+  $('#mCancel').onclick=closeModal; $('#mOk').onclick=go; $('#pwInp').onkeydown=e=>{ if(e.key==='Enter') go(); };
+  setTimeout(()=>$('#pwInp').focus(),50);
+}
+async function loadGrade(pw,remember,silent){
+  if(!silent) loading(true,'กำลังตรวจงาน...');
+  try{
+    const r=await apiQuery({action:'grade',id:viewId(),pw});
+    loading(false);
+    if(!r||!r.ok){
+      if(r&&r.code==='BAD_PW'){ forgetPw(); if(!silent) askPw('รหัสไม่ถูกต้อง ลองอีกครั้ง'); return; }
+      throw new Error((r&&r.error)||'ตรวจงานไม่สำเร็จ');
+    }
+    TPW=pw; rememberPw(pw,remember); GRADE=r.grade; SAVED=r.saved||{};
+    renderGradePanel(); applyQ4Marks(GRADE.items[3].marks);
+    $('#btnGrade').textContent='✅ กำลังตรวจงาน';
+    if(!silent) $('#gradePanel').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){ loading(false); if(!silent) toast('ตรวจงานไม่สำเร็จ: '+e.message,4000); }
+}
+const fmt=n=>(Math.round(n*100)/100).toString();
+function gpTotal(){ return $$('.gp-score input').reduce((s,el)=>s+(parseFloat(el.value)||0),0); }
+function updateRing(){
+  const t=gpTotal(), m=GRADE.max; const ring=$('#gpRing');
+  ring.style.setProperty('--p',Math.max(0,Math.min(100,t/m*100))); ring.querySelector('b').textContent=fmt(t);
+}
+function renderGradePanel(){
+  const gp=$('#gradePanel'); gp.hidden=false;
+  const ic=c=>c.ok?'✅':(c.part?'🟡':'❌');
+  gp.innerHTML=`<div class="gp-head">
+      <div class="gp-ring" id="gpRing" style="--p:0"><div><span><b>0</b><br><small>เต็ม ${GRADE.max}</small></span></div></div>
+      <div class="gp-title"><h2>ผลการตรวจ <span class="gp-badge">ครูเท่านั้น</span></h2>
+        <p>คะแนนอัตโนมัติ ${fmt(GRADE.total)}/${GRADE.max} · ยอมรับคำตอบได้หลายรูปแบบ ครูแก้คะแนนแต่ละข้อได้</p>
+        ${SAVED&&SAVED.score!==''&&SAVED.score!=null?`<p>💾 คะแนนที่ครูบันทึกไว้แล้ว: <b>${esc(SAVED.score)}</b></p>`:''}</div></div>
+    <div class="gp-grid">${GRADE.items.map(it=>`<div class="gp-q" data-q="${it.q}">
+      <h3>ข้อ ${it.q} <span style="font-weight:400;font-size:15px">${esc(it.title)}</span><span class="sp"></span>
+        <span class="gp-score"><input type="number" min="0" max="${it.max}" step="0.25" value="${it.score}" data-max="${it.max}">/ ${it.max}</span></h3>
+      <div class="gp-auto">อัตโนมัติ ${it.score}/${it.max}${it.staticNote?' · '+esc(it.staticNote):''}</div>
+      <ul class="gp-checks">${it.checks.map(c=>`<li><span>${ic(c)}</span><span>${esc(c.label)}<small>${esc(c.note||'')}</small></span></li>`).join('')}</ul>
+      ${it.q===3?`<div class="gp-run"><button class="btn violet sm no-export" id="gpRunTest">▶ ทดสอบรันโค้ดอัตโนมัติ (50, 25, -10 °C)</button><div id="gpRunOut"></div></div>`:''}
+    </div>`).join('')}</div>
+    <div class="gp-foot">
+      <div><label style="font-weight:600;font-size:14px;color:var(--muted)">ความคิดเห็นถึงนักเรียน / หมายเหตุ</label><textarea id="gpNote" placeholder="เช่น ผังงานดีมาก แต่ลืมแปลงค่าเป็น float"></textarea></div>
+      <div class="gp-btns no-export"><button class="btn violet" id="gpSave">💾 บันทึกคะแนนลง Sheet</button><button class="btn light" id="gpPdf">📄 PDF พร้อมผลตรวจ</button></div>
+    </div>`;
+  $$('.gp-score input').forEach(el=>el.oninput=()=>{ const m=+el.dataset.max; if(+el.value>m) el.value=m; if(+el.value<0) el.value=0; updateRing(); });
+  updateRing();
+  $('#gpSave').onclick=saveGrade; $('#gpPdf').onclick=exportPDF; $('#gpRunTest').onclick=runCodeTest;
+}
+async function saveGrade(){
+  const per=$$('.gp-q').map(q=>`ข้อ${q.dataset.q} ${q.querySelector('input').value}/${q.querySelector('input').dataset.max}`).join(' · ');
+  const payload={action:'saveGrade',id:viewId(),pw:TPW,score:Math.round(gpTotal()*100)/100,breakdown:per,note:$('#gpNote').value};
+  loading(true,'กำลังบันทึกคะแนน...');
+  const opts={method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)};
+  try{
+    let ok=false;
+    try{ const r=await fetch(CONFIG.SCRIPT_URL,opts); const j=await r.json(); if(!j.ok) throw new Error(j.error); ok=true; }
+    catch(e){ if(/รหัส/.test(e.message)) throw e; await fetch(CONFIG.SCRIPT_URL,{...opts,mode:'no-cors'}); ok=true; }
+    loading(false); if(ok) toast('💾 บันทึกคะแนน '+payload.score+'/'+GRADE.max+' ลง Sheet แล้ว');
+  }catch(e){ loading(false); toast('บันทึกไม่สำเร็จ: '+e.message,4000); }
+}
+async function runCodeTest(){
+  const outEl=$('#gpRunOut'), btn=$('#gpRunTest'); btn.disabled=true;
+  outEl.innerHTML='<pre>⏳ กำลังเตรียม Python...</pre>';
+  const tests=[50,25,-10]; let found=0, runsOk=0; const lines=[];
+  try{
+    await loadPy();
+    for(const c of tests){
+      let buf='';
+      pyodide.setStdout({batched:t=>buf+=t+'\n'}); pyodide.setStderr({batched:t=>buf+=t+'\n'});
+      window.wsAutoVal=String(c);
+      let err=null;
+      try{ const g=pyodide.globals.get('dict')(); await pyodide.runPythonAsync(state.q3.code||'',{globals:g}); g.destroy&&g.destroy(); }
+      catch(e){ const m=String(e.message||e).trim().split('\n'); err=m[m.length-1]; }
+      window.wsAutoVal=null;
+      const nums=(buf.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+      const has=v=>nums.some(n=>Math.abs(n-v)<=0.011);
+      const exp={F:c*9/5+32,R:c*4/5,K:[c+273,c+273.15]};
+      const okF=has(exp.F), okR=has(exp.R), okK=exp.K.some(has);
+      found+=okF+okR+okK; if(!err) runsOk++;
+      lines.push(`ป้อน ${c} °C → ${err?'❌ '+err:'รันได้'} | F ${okF?'✅':'❌'} ${exp.F}  R ${okR?'✅':'❌'} ${exp.R}  K ${okK?'✅':'❌'} ${exp.K[0]}`);
+      if(buf.trim()) lines.push('   ผลลัพธ์: '+buf.trim().split('\n').slice(0,4).join(' / '));
+    }
+    const it=GRADE.items[2];
+    const dyn=Math.round(((runsOk/3)*1+(found/9)*2)/3*it.max*4)/4;
+    const inp=$('.gp-q[data-q="3"] input');
+    const sug=Math.max(it.score,dyn);
+    lines.push(`\nคะแนนจากการรันจริง ${dyn}/${it.max} · คะแนนจากการอ่านโค้ด ${it.score}/${it.max} → แนะนำ ${sug}`);
+    if(+inp.value<sug){ inp.value=sug; updateRing(); }
+  }catch(e){ lines.push('ทดสอบไม่ได้: '+e.message); }
+  outEl.innerHTML='<pre>'+esc(lines.join('\n'))+'</pre>'; btn.disabled=false;
+}
+$('#btnGrade').onclick=()=>{ if(GRADE){ $('#gradePanel').scrollIntoView({behavior:'smooth'}); return; } const pw=teacherPw(); if(pw) loadGrade(pw,true); else askPw(); };
+
+/* ============================================================
    CONFETTI
    ============================================================ */
 function confetti(){
@@ -1208,11 +1432,19 @@ function normalize(s){
 }
 function renderAll(){
   bindInputs(); updateGutter(); buildTests(); fitZoom(); render(); updateProgress();
+  if(FC_W*zoom>stage.clientWidth) stage.scrollLeft=(FC_W*zoom-stage.clientWidth)/2;
   $('#dateText').textContent=thaiDate(state.date);
   if(state.q3.output){ consoleEl.innerHTML=''; out(state.q3.output); }
 }
 async function init(){
   buildPalette(); initToolbar();
+  if(TOUCH){
+    document.body.classList.add('touch');
+    $('#fcTip').innerHTML='<span><b>แตะ</b> = เลือก</span><span><b>แตะ ➜ แล้วแตะปลายทาง</b> = ลูกศร</span><span><b>กดค้างแล้วลาก</b> = ย้าย</span><span><b>แตะ 2 ครั้ง</b> = พิมพ์</span><span><b>⛶</b> = เต็มจอ</span>';
+    $('#fcEmpty').innerHTML='<div>🧩</div>แตะสัญลักษณ์ด้านบน<br>เพื่อเริ่มสร้างผังงาน';
+  } else {
+    $('#fcTip').innerHTML='<span><b>คลิกสัญลักษณ์</b> แล้วกด <b>➜ ลูกศรไป…</b> แล้วคลิกปลายทาง</span><span>หรือ <b>ลากจุดวงกลม</b> ที่ขอบ</span><span><b>ดับเบิลคลิก</b> = พิมพ์ข้อความ</span><span><b>มุมขวาล่าง</b> = ปรับขนาด</span>';
+  }
   const id=new URLSearchParams(location.search).get('id');
   $('#newWork').onclick=e=>{ e.preventDefault(); location.href=baseUrl(); };
   if(id){
@@ -1225,8 +1457,8 @@ async function init(){
       state=normalize(r.data);
       $('#tbText').innerHTML=`โหมดดูงานนักเรียน · <b>${esc(state.student.name)}</b> เลขที่ ${esc(state.student.no)} ชั้น ${esc(state.student.cls)} · ส่งเมื่อ ${esc(r.submittedAt||'')}${r.count>1?` (ครั้งที่ ${r.count})`:''}`;
       document.title=`${state.student.name} · ใบงานที่ 6`;
-      renderAll(); showGrade();
-      const g=gradeQ4(); $('#scoreText').textContent=`ถูก ${g.ok} / ${g.total} ช่อง`;
+      renderAll();
+      const spw=teacherPw(); if(spw) loadGrade(spw,true,true);
     }catch(e){
       renderAll();
       openModal(`<h3>โหลดงานไม่สำเร็จ</h3><p>${esc(e.message)}</p><div class="modal-actions"><a class="btn primary" href="${esc(baseUrl())}">เปิดใบงานเปล่า</a></div>`);
